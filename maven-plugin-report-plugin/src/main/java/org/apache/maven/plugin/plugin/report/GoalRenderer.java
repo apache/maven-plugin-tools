@@ -35,6 +35,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.maven.doxia.sink.Sink;
 import org.apache.maven.doxia.util.DoxiaUtils;
 import org.apache.maven.plugin.descriptor.MojoDescriptor;
@@ -513,7 +514,7 @@ public class GoalRenderer extends AbstractPluginReportRenderer {
     private String format(String key, Object[] args) {
         String pattern = getI18nString(key);
         // we don't need quoting so spare us the confusion in the resource bundle to double them up in some keys
-        pattern = StringUtils.replace(pattern, "'", "''");
+        pattern = Strings.CS.replace(pattern, "'", "''");
 
         MessageFormat messageFormat = new MessageFormat(pattern, locale);
         return messageFormat.format(args);
