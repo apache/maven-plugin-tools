@@ -141,6 +141,8 @@ public class JavaAnnotationsMojoDescriptorExtractor implements MojoDescriptorExt
         CLASS_VERSION_TO_JAVA_STRING.put(Opcodes.V24, "24");
         CLASS_VERSION_TO_JAVA_STRING.put(Opcodes.V25, "25");
         CLASS_VERSION_TO_JAVA_STRING.put(Opcodes.V26, "26");
+        CLASS_VERSION_TO_JAVA_STRING.put(Opcodes.V27, "27");
+        CLASS_VERSION_TO_JAVA_STRING.put(Opcodes.V28, "28");
     }
 
     @Inject
