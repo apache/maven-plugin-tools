@@ -110,7 +110,7 @@
     <plexusUtilsVersion>4.3.0</plexusUtilsVersion>
     <plexusXmlVersion>3.1.2</plexusXmlVersion>
     <reportingApiVersion>4.1.0</reportingApiVersion>
-    <reportingImplVersion>4.0.0</reportingImplVersion>
+    <reportingImplVersion>4.1.0</reportingImplVersion>
     <project.build.outputTimestamp>2026-09-06T16:08:03Z</project.build.outputTimestamp>
   </properties>
 

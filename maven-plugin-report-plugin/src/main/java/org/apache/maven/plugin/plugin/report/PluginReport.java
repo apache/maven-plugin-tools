@@ -33,7 +33,6 @@ import java.util.stream.Collectors;
 import org.apache.maven.RepositoryUtils;
 import org.apache.maven.artifact.ArtifactUtils;
 import org.apache.maven.doxia.sink.Sink;
-import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.building.ModelBuildingRequest;
 import org.apache.maven.plugin.descriptor.MojoDescriptor;
 import org.apache.maven.plugin.descriptor.PluginDescriptor;
@@ -147,22 +146,15 @@ public class PluginReport extends AbstractMavenReport {
     @Parameter(property = "maven.plugin.report.disableInternalJavadocLinkValidation")
     private boolean disableInternalJavadocLinkValidation;
 
-    private final MavenSession mavenSession;
-
     private final RepositorySystem repositorySystem;
 
     private final ProjectBuilder projectBuilder;
 
     @Inject
     public PluginReport(
-            RuntimeInformation rtInfo,
-            I18N i18n,
-            MavenSession mavenSession,
-            RepositorySystem repositorySystem,
-            ProjectBuilder projectBuilder) {
+            RuntimeInformation rtInfo, I18N i18n, RepositorySystem repositorySystem, ProjectBuilder projectBuilder) {
         this.rtInfo = rtInfo;
         this.i18n = i18n;
-        this.mavenSession = mavenSession;
         this.repositorySystem = repositorySystem;
         this.projectBuilder = projectBuilder;
     }
