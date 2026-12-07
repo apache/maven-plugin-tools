@@ -20,7 +20,6 @@ package org.apache.maven.plugin.plugin.report;
 
 import javax.inject.Inject;
 
-import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugins.annotations.Execute;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -42,11 +41,7 @@ public class PluginNoForkReport extends PluginReport {
 
     @Inject
     public PluginNoForkReport(
-            RuntimeInformation rtInfo,
-            I18N i18n,
-            MavenSession mavenSession,
-            RepositorySystem repositorySystem,
-            ProjectBuilder projectBuilder) {
-        super(rtInfo, i18n, mavenSession, repositorySystem, projectBuilder);
+            RuntimeInformation rtInfo, I18N i18n, RepositorySystem repositorySystem, ProjectBuilder projectBuilder) {
+        super(rtInfo, i18n, repositorySystem, projectBuilder);
     }
 }
