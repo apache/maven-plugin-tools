@@ -20,10 +20,10 @@ package org.apache.maven.plugins;
 
 import java.io.File;
 
-import org.apache.maven.artifact.metadata.ArtifactMetadataSource;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.eclipse.aether.RepositorySystem;
 
 /**
  * Touches a test file.
@@ -43,6 +43,6 @@ public abstract class AbstractFirstMojo extends AbstractMojo {
     /**
      *
      */
-    @Component(role = ArtifactMetadataSource.class, hint = "maven")
-    protected ArtifactMetadataSource artifactMetadataSource;
+    @Component
+    protected RepositorySystem repositorySystem;
 }
