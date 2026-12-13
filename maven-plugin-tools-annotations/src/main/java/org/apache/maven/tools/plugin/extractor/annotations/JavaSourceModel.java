@@ -27,6 +27,7 @@ import java.net.URLClassLoader;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -40,6 +41,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -244,7 +246,7 @@ public final class JavaSourceModel implements Closeable {
                 : node.getBegin().map(position -> position.line).orElse(0);
         return node.findCompilationUnit()
                 .flatMap(CompilationUnit::getStorage)
-                .map(storage -> java.nio.file.Paths.get("")
+                .map(storage -> Paths.get("")
                                 .toAbsolutePath()
                                 .toUri()
                                 .relativize(storage.getPath().toUri())
@@ -291,7 +293,7 @@ public final class JavaSourceModel implements Closeable {
         if (bootClassPath == null) {
             return;
         }
-        for (String entry : bootClassPath.split(java.util.regex.Pattern.quote(File.pathSeparator))) {
+        for (String entry : bootClassPath.split(Pattern.quote(File.pathSeparator))) {
             Path path = new File(entry).toPath();
             try {
                 if (Files.isDirectory(path)) {
