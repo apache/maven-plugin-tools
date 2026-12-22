@@ -28,10 +28,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.maven.settings.Settings;
-import org.codehaus.plexus.languages.java.version.JavaVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,23 +46,27 @@ public class JavadocLinkGenerator {
      *
      */
     public enum JavadocToolVersionRange {
-        JDK7_OR_LOWER(null, JavaVersion.parse("1.8")),
-        JDK8_OR_9(JavaVersion.parse("1.8"), JavaVersion.parse("10")),
-        JDK10_OR_HIGHER(JavaVersion.parse("10"), null);
+        JDK7_OR_LOWER(0, 8),
+        JDK8_OR_9(8, 10),
+        JDK10_OR_HIGHER(10, Integer.MAX_VALUE);
 
-        // upper bound is exclusive, lower bound inclusive (null means unlimited)
-        private final JavaVersion lowerBound;
-        private final JavaVersion upperBound;
+        private static final Pattern MAJOR_VERSION = Pattern.compile("(?:1\\.)?(\\d+)");
 
-        JavadocToolVersionRange(JavaVersion lowerBound, JavaVersion upperBound) {
+        // upper bound is exclusive, lower bound inclusive
+        private final int lowerBound;
+        private final int upperBound;
+
+        JavadocToolVersionRange(int lowerBound, int upperBound) {
             this.lowerBound = lowerBound;
             this.upperBound = upperBound;
         }
 
-        static JavadocToolVersionRange findMatch(JavaVersion javadocVersion) {
+        static JavadocToolVersionRange findMatch(String javadocVersion) {
+            // 8 for "1.8.0_345", 21 for "21-ea"
+            Matcher matcher = MAJOR_VERSION.matcher(javadocVersion);
+            int majorVersion = matcher.lookingAt() ? Integer.parseInt(matcher.group(1)) : 0;
             for (JavadocToolVersionRange range : values()) {
-                if ((range.lowerBound == null || javadocVersion.isAtLeast(range.lowerBound))
-                        && (range.upperBound == null || javadocVersion.isBefore(range.upperBound))) {
+                if (majorVersion >= range.lowerBound && majorVersion < range.upperBound) {
                     return range;
                 }
             }
@@ -110,9 +114,8 @@ public class JavadocLinkGenerator {
             Settings settings) {
         if (internalJavadocSiteUrl != null) {
             // resolve version
-            JavaVersion javadocVersion = JavaVersion.parse(internalJavadocVersion);
             internalJavadocSite =
-                    new JavadocSite(internalJavadocSiteUrl, JavadocToolVersionRange.findMatch(javadocVersion));
+                    new JavadocSite(internalJavadocSiteUrl, JavadocToolVersionRange.findMatch(internalJavadocVersion));
         } else {
             internalJavadocSite = null;
         }

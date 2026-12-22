@@ -102,12 +102,6 @@
       <artifactId>httpcore5-h2</artifactId>
       <version>5.5.1</version>
     </dependency>
-    <!-- for parsing java/javadoc versions -->
-    <dependency>
-      <groupId>org.codehaus.plexus</groupId>
-      <artifactId>plexus-java</artifactId>
-      <version>1.7.1</version>
-    </dependency>
     <!-- test -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
