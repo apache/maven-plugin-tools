@@ -23,7 +23,6 @@ import java.util.Collections;
 import java.util.Map;
 
 import org.apache.maven.tools.plugin.javadoc.FullyQualifiedJavadocReference.MemberType;
-import org.codehaus.plexus.languages.java.version.JavaVersion;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -116,22 +115,28 @@ class JavadocLinkGeneratorTest {
     void getMatchingJavadocToolVersionRange() {
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK7_OR_LOWER,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("1.5.0")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("1.5.0"));
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK7_OR_LOWER,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("1.7.0_123")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("1.7.0_123"));
+        assertEquals(
+                JavadocLinkGenerator.JavadocToolVersionRange.JDK7_OR_LOWER,
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("7"));
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK10_OR_HIGHER,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("10")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("10-ea"));
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK10_OR_HIGHER,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("22")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("10"));
+        assertEquals(
+                JavadocLinkGenerator.JavadocToolVersionRange.JDK10_OR_HIGHER,
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("22"));
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK8_OR_9,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("1.8.0_345")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("1.8.0_345"));
         assertEquals(
                 JavadocLinkGenerator.JavadocToolVersionRange.JDK8_OR_9,
-                JavadocLinkGenerator.JavadocToolVersionRange.findMatch(JavaVersion.parse("9.1.1")));
+                JavadocLinkGenerator.JavadocToolVersionRange.findMatch("9.1.1"));
     }
 
     @Test
