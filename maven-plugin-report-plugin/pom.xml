@@ -241,6 +241,7 @@
             <artifactId>maven-invoker-plugin</artifactId>
             <configuration>
               <showErrors>true</showErrors>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
               <projectsDirectory>src/it</projectsDirectory>
               <filterProperties>
                 <sitePluginVersion>${version.maven-site-plugin}</sitePluginVersion>

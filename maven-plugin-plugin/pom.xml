@@ -251,6 +251,7 @@
             <configuration>
               <projectsDirectory>src/it</projectsDirectory>
               <showErrors>true</showErrors>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
               <filterProperties />
               <extraArtifacts>
                 <!-- used in ITs -->
