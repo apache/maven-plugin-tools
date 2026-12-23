@@ -184,7 +184,7 @@ requirement = mojo.requirements.requirement.findAll{
 assert requirement.role.text() == 'org.apache.maven.project.MavenProjectHelper'
 
 // check help mojo source and class
-assert new File(basedir, "target/classes/org/apache/maven/its/basic_java_annotations/maven_it_basic_java_annotations/HelpMojo.class").isFile()
-assert new File(basedir, "target/generated-sources/plugin/org/apache/maven/its/basic_java_annotations/maven_it_basic_java_annotations/HelpMojo.java").isFile()
+assert new File(basedir, "target/classes/org/apache/maven/its/basic_java_annotations_jdkcurrent/maven_it_basic_java_annotations/HelpMojo.class").isFile()
+assert new File(basedir, "target/generated-sources/plugin/org/apache/maven/its/basic_java_annotations_jdkcurrent/maven_it_basic_java_annotations/HelpMojo.java").isFile()
 
 return true
